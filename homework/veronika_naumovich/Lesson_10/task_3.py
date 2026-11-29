@@ -10,14 +10,21 @@ def manage_operation(func):
             operation = '/'
 
         return func(first, second, operation)
+
     return wrapper
+
 
 @manage_operation
 def calc(first, second, operation):
-    if operation == '+': return first + second
-    elif operation == '-': return first - second
-    elif operation == '*': return first * second
-    elif operation == '/': return first / second
+    if operation == '+':
+        return first + second
+    elif operation == '-':
+        return first - second
+    elif operation == '*':
+        return first * second
+    elif operation == '/':
+        return first / second
+
 
 print('Введите два числа для вычисления')
 num1 = float(input('Enter first number: '))
