@@ -11,14 +11,12 @@ class Flower:
     def lifetime(self):
         return self.base_lifetime * self.freshness / 100
 
-
     def __str__(self):
         return (f"[{self.name}] Цвет: {self.color}, "
-            f"Длина: {self.stem_length} см, "
-            f"Цена: {self.price} руб., "
-            f"Свежесть: {self.freshness}%, "
-            f"Остаток жизни: {round(self.lifetime, 1)} дн.")
-
+                f"Длина: {self.stem_length} см, "
+                f"Цена: {self.price} руб., "
+                f"Свежесть: {self.freshness}%, "
+                f"Остаток жизни: {round(self.lifetime, 1)} дн.")
 
     def __repr__(self):
         return str(self)
@@ -40,7 +38,6 @@ class Chrysanthemum(Flower):
 
     def __init__(self, color, stem_length, price=100, freshness=100):
         super().__init__("Chrysanthemum", color, stem_length, price=price, base_lifelime=14, freshness=freshness)
-
 
 class Lily(Flower):
 
@@ -80,6 +77,7 @@ class Bouquet:
         return list(filter(lambda flower: flower.lifetime >= min_lifetime, self.flowers))
 
 # 1. Создаем цветы
+
 
 rose1 = Rose("Красный", 50, price=150, freshness=90)
 rose2 = Rose("Белый", 40, price=120, freshness=50)
