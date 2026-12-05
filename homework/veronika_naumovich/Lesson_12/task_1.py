@@ -41,6 +41,7 @@ class Chrysanthemum(Flower):
 
 class Lily(Flower):
 
+
     def __init__(self, color, stem_length, price=200, freshness=100):
         super().__init__("Lily", color, stem_length, price=price, base_lifelime=10, freshness=freshness)
 
