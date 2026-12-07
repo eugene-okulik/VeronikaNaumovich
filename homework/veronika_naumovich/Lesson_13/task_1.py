@@ -31,6 +31,6 @@ with open(file_path, encoding='utf-8') as file:
             print(day_name)
 
         elif "сколько дней назад" in right_part_lower:
-                            now = datetime.datetime.now()
-                            difference = now - date_obj
-                            print(difference.days)
+            now = datetime.datetime.now()
+            difference = now - date_obj
+            print(difference.days)
