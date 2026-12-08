@@ -1,8 +1,10 @@
-INSERT INTO `students` (name, second_name, group_id) VALUES ('Игорь', 'Игнатьев', 25230)
+INSERT INTO `students` (name, second_name) VALUES ('Игорь', 'Игнатьев')
 INSERT INTO books (title, taken_by_student_id) values ('SGL для профессионалов', 100036)
 INSERT INTO books (title, taken_by_student_id) values ('Базы данных. Проектирование.', 100036)
-INSERT INTO subjects (title) value ('Базы данных')
-INSERT INTO subjects (title) value ('Программирование')
+INSERT INTO `groups` (id, title, start_date, end_date) values (25230, 'пи-999', 'oct 2027', 'feb 2027')
+UPDATE `students` SET group_id = 25230 WHERE id = 100036
+INSERT INTO subjects (title) values ('Базы данных')
+INSERT INTO subjects (title) values ('Программирование')
 INSERT INTO lessons (title, subject_id) values ('Введение в SQL', 23958)
 INSERT INTO lessons (title, subject_id) values ('JOIN', 23958)
 INSERT INTO lessons (title, subject_id) values ('Основы Python', 23959)
@@ -29,7 +31,7 @@ SELECT
    b.id,
    b.title
 FROM books b
-where b.taken_by_student_id = 100036
+where b.taken_by_student_id = 100036;
 
 SELECT
     students.id,
@@ -47,3 +49,4 @@ LEFT JOIN marks ON marks.student_id = students.id
 LEFT JOIN lessons ON lessons.id = marks.lesson_id
 LEFT JOIN subjects ON subjects.id = lessons.subject_id
 WHERE students.id = 100036;
+
