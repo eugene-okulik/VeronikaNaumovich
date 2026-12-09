@@ -56,23 +56,25 @@ db.commit()
 
 print("--- 1. Все оценки студента ---")
 query = """
-SELECT 
+SELECT
 marks.id,
-students.name, 
+students.name,
 students.second_name,
-subjects.title AS subject, 
+subjects.title AS subject,
 lessons.title AS lesson,
 marks.value
 FROM marks
-JOIN students ON students.id = marks.student_id 
-JOIN lessons ON lessons.id = marks.lesson_id 
+JOIN students ON students.id = marks.student_id
+JOIN lessons ON lessons.id = marks.lesson_id
 JOIN subjects ON subjects.id = lessons.subject_id
 WHERE marks.student_id = %s
 """
 cursor.execute(query, [student_id])
 for student in cursor.fetchall():
-    print(f"Студент: {student['name']} "
-          f"| Предмет: {student['subject']} | Занятие: {student['lesson']} | Оценка: {student['value']}")
+    print(
+        f"Студент: {student['name']} "
+        f"| Предмет: {student['subject']} | Занятие: {student['lesson']} | Оценка: {student['value']}"
+    )
 
 print("--- 2. Все книги студента ---")
 query = "SELECT title FROM books WHERE taken_by_student_id = %s"
