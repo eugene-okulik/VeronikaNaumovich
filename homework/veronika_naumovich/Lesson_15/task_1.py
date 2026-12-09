@@ -2,11 +2,11 @@ import pymysql as mysql
 import datetime
 
 db = mysql.connect(
-user='st-onl',
-password='AVNS_tegPDkI5BlB2lW5eASC',
-host='db-mysql-fra1-09136-do-user-7651996-0.b.db.ondigitalocean.com',
-port=25060,
-database='st-onl'
+    user='st-onl',
+    password='AVNS_tegPDkI5BlB2lW5eASC',
+    host='db-mysql-fra1-09136-do-user-7651996-0.b.db.ondigitalocean.com',
+    port=25060,
+    database='st-onl'
 )
 
 cursor = db.cursor(mysql.cursors.DictCursor)
@@ -18,14 +18,15 @@ print(f"Добавлен студент с ID: {student_id}")
 
 query = "INSERT INTO books (title, taken_by_student_id) VALUES (%s, %s)"
 values = [
-('SQL для профессионалов', student_id),
-('Базы данных. Проектирование.', student_id)
+    ('SQL для профессионалов', student_id),
+    ('Базы данных. Проектирование.', student_id)
 ]
 cursor.executemany(query, values)
 
-
 query = "INSERT INTO `groups` (title, start_date, end_date) VALUES (%s, %s, %s)"
-cursor.execute(query, ('пи-999', datetime.date(2027,2,1), datetime.date(2027,10,1)))
+cursor.execute(query,
+               ('пи-999',
+                datetime.date(2027, 2, 1), datetime.date(2027, 10, 1)))
 group_id = cursor.lastrowid
 query = "UPDATE students SET group_id = %s WHERE id = %s"
 cursor.execute(query, (group_id, student_id))
@@ -53,21 +54,20 @@ cursor.executemany(query, marks_data)
 
 db.commit()
 
-
 print("--- 1. Все оценки студента ---")
 query = """
-    SELECT 
-        marks.id,
-        students.name, 
-        students.second_name,
-        subjects.title AS subject, 
-        lessons.title AS lesson,
-        marks.value
-    FROM marks
-    JOIN students ON students.id = marks.student_id 
-    JOIN lessons ON lessons.id = marks.lesson_id 
-    JOIN subjects ON subjects.id = lessons.subject_id
-    WHERE marks.student_id = %s
+SELECT 
+marks.id,
+students.name, 
+students.second_name,
+subjects.title AS subject, 
+lessons.title AS lesson,
+marks.value
+FROM marks
+JOIN students ON students.id = marks.student_id 
+JOIN lessons ON lessons.id = marks.lesson_id 
+JOIN subjects ON subjects.id = lessons.subject_id
+WHERE marks.student_id = %s
 """
 cursor.execute(query, [student_id])
 for student in cursor.fetchall():
@@ -78,7 +78,7 @@ print("--- 2. Все книги студента ---")
 query = "SELECT title FROM books WHERE taken_by_student_id = %s"
 cursor.execute(query, [student_id])
 for book in cursor.fetchall():
-        print(f"- {book['title']}")
+    print(f"- {book['title']}")
 
 print("--- 3. Вся информация о студенте  ---")
 query = """
