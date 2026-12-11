@@ -31,23 +31,29 @@ group_id = cursor.lastrowid
 query = "UPDATE students SET group_id = %s WHERE id = %s"
 cursor.execute(query, (group_id, student_id))
 
+subjects_titles = ['Базы данных', 'Программирование']
+subject_ids = []
 query = "INSERT INTO subjects (title) VALUES (%s)"
-cursor.execute(query, ('Базы данных',))
-subject_id_1 = cursor.lastrowid
-cursor.execute(query, ('Программирование',))
-subject_id_2 = cursor.lastrowid
+for title in subjects_titles:
+    cursor.execute(query, (title,))
+    subject_ids.append(cursor.lastrowid)
 
+lessons_data = [
+    ('Введение в SQL', 0),
+    ('JOIN', 0),
+    ('Основы Python', 1),
+    ('Функции', 1)
+]
+all_lessons = []
 query = "INSERT INTO lessons (title, subject_id) VALUES (%s, %s)"
-cursor.execute(query, ('Введение в SQL', subject_id_1))
-lesson_id_1 = cursor.lastrowid
-cursor.execute(query, ('JOIN', subject_id_1))
-lesson_id_2 = cursor.lastrowid
-cursor.execute(query, ('Основы Python', subject_id_2))
-lesson_id_3 = cursor.lastrowid
-cursor.execute(query, ('Функции', subject_id_2))
-lesson_id_4 = cursor.lastrowid
+for pair in lessons_data:
+    title = pair[0]
+    subj_index = pair[1]
+    real_subject_id = subject_ids[subj_index]
+    cursor.execute(query, (title, real_subject_id))
+    new_lesson_id = cursor.lastrowid
+    all_lessons.append(new_lesson_id)
 
-all_lessons = [lesson_id_1, lesson_id_2, lesson_id_3, lesson_id_4]
 query = "INSERT INTO marks (value, lesson_id, student_id) VALUES (%s, %s, %s)"
 marks_data = [(5, lesson_id, student_id) for lesson_id in all_lessons]
 cursor.executemany(query, marks_data)
