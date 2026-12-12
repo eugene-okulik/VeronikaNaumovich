@@ -26,7 +26,7 @@ print("Успешное подключение к БД!")
 cursor = db.cursor(mysql.cursors.DictCursor)
 
 query = """
-    SELECT 
+    SELECT
         students.name,
         students.second_name,
         `groups`.title AS group_title,
