@@ -27,12 +27,12 @@ cursor = db.cursor(mysql.cursors.DictCursor)
 
 query = """
     SELECT 
-        students.name, 
-        students.second_name, 
-        `groups`.title AS group_title, 
-        books.title AS book_title, 
-        subjects.title AS subject_title, 
-        lessons.title AS lesson_title, 
+        students.name,
+        students.second_name,
+        `groups`.title AS group_title,
+        books.title AS book_title,
+        subjects.title AS subject_title,
+        lessons.title AS lesson_title,
         marks.value AS mark_value
     FROM students
     JOIN `groups` ON students.group_id = groups.id
