@@ -45,7 +45,6 @@ def extract_timestamp(line):
     if s[13] != ':' or s[16] != ':':
         return None
 
-
     end = 19
     if len(s) > 19 and s[19] in ',.':
         j = 20
@@ -112,7 +111,7 @@ def main():
     args = parse_args()
 
     try:
-            files = get_files(args.path)
+        files = get_files(args.path)
     except FileNotFoundError:
         print(f'Путь не найден: {args.path}')
         return
@@ -150,5 +149,6 @@ def main():
         print(f'Текст "{args.text}" не найден.')
     else:
         print(f'Всего найдено совпадений: {total}')
+
 
 main()
