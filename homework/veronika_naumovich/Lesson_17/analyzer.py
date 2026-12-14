@@ -42,7 +42,7 @@ def extract_timestamp(line):
 
     candidate = s[:26]
 
-    for length in range(19, len(candidate) + 1):
+    for length in range(len(candidate), 18, -1):
         sub_s = candidate[:length]
         clean_sub_s = sub_s.replace(',', '.')
 
