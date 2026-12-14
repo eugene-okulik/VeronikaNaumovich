@@ -1,5 +1,6 @@
 import argparse
 import os
+import datetime
 
 
 def parse_args():
@@ -32,28 +33,27 @@ def extract_timestamp(line):
     s = line.lstrip()
     if s.startswith('['):
         s = s[1:]
-    if len(s) < 19:
-        return None
-    if not (s[0:4].isdigit() and s[5:7].isdigit() and s[8:10].isdigit()):
-        return None
-    if s[4] != '-' or s[7] != '-':
-        return None
-    if s[10] not in ' T':
-        return None
-    if not (s[11:13].isdigit() and s[14:16].isdigit() and s[17:19].isdigit()):
-        return None
-    if s[13] != ':' or s[16] != ':':
-        return None
+    formats = [
+        "%Y-%m-%d %H:%M:%S",
+        "%Y-%m-%dT%H:%M:%S",
+        "%Y-%m-%d %H:%M:%S.%f",
+        "%Y-%m-%dT%H:%M:%S.%f"
+    ]
 
-    end = 19
-    if len(s) > 19 and s[19] in ',.':
-        j = 20
-        while j < len(s) and s[j].isdigit():
-            j += 1
-        if j > 20:
-            end = j
+    candidate = s[:26]
 
-    return s[:end]
+    for length in range(19, len(candidate) + 1):
+        sub_s = candidate[:length]
+        clean_sub_s = sub_s.replace(',', '.')
+
+        for fmt in formats:
+            try:
+                datetime.datetime.strptime(clean_sub_s, fmt)
+                return sub_s
+            except ValueError:
+                continue
+
+    return None
 
 
 def split_into_blocks(content):
@@ -100,7 +100,7 @@ def make_snippet(block_text, found):
     after_words = block_text[idx + len(found):].split()
 
     left = ' '.join(before_words[-5:])
-    right = ' '.join(after_words[-5:])
+    right = ' '.join(after_words[:5])
 
     result = left + ' ' + found + ' ' + right
 
