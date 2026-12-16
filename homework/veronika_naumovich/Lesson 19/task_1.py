@@ -39,6 +39,7 @@ def new_object():
 def clear(object_id):
     requests.delete(f'http://objapi.course.qa-practice.com/object/{object_id}')
 
+
 def get_all_objects():
     object_id = new_object()
     response = requests.get('http://objapi.course.qa-practice.com/object')
@@ -47,12 +48,14 @@ def get_all_objects():
     assert len(objects) > 0, 'No objects returned'
     clear(object_id)
 
+
 def get_object_by_id():
     object_id = new_object()
     response = requests.get(f'http://objapi.course.qa-practice.com/object/{object_id}')
     assert response.status_code == 200, 'Status code is incorrect'
     assert response.json()['id'] == object_id, 'Id is incorrect'
     clear(object_id)
+
 
 def put_a_object():
     object_id = new_object()
@@ -92,6 +95,7 @@ def delete_a_object():
     object_id = new_object()
     response = requests.delete(f'http://objapi.course.qa-practice.com/object/{object_id}')
     assert response.status_code in (200, 204), 'Status code is incorrect'
+
 
 get_all_objects()
 get_object_by_id()
