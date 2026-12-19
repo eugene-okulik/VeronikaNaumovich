@@ -1,3 +1,5 @@
 # created by virtualenv automatically
 .env
 veronika_naumovich/Lesson_16/task_1.py
+allure-results/
+allure-report/

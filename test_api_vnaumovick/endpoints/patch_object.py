@@ -3,6 +3,7 @@ import allure
 
 from endpoints.endpoint import Endpoint
 
+
 class PatchObject(Endpoint):
     @allure.step('Update object with PATCH')
     def patch_object(self, object_id, payload, headers=None):

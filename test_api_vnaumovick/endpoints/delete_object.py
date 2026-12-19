@@ -3,6 +3,7 @@ import allure
 
 from endpoints.endpoint import Endpoint
 
+
 class DeleteObject(Endpoint):
     @allure.step('Delete object by id')
     def delete_object(self, object_id):

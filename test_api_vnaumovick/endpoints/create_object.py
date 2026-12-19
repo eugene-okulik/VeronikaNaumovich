@@ -3,8 +3,10 @@ import allure
 
 from endpoints.endpoint import Endpoint
 
+
 class CreateObject(Endpoint):
     object_id = None
+
     @allure.step('Create new object')
     def create_new_object(self, payload, headers=None):
         headers = headers if headers else self.headers

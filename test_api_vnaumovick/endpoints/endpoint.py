@@ -1,10 +1,12 @@
 import allure
 
+
 class Endpoint:
     url = 'http://objapi.course.qa-practice.com/object'
     response = None
     json = None
     headers = {'Content-Type': 'application/json'}
+
     @allure.step('Check that status code is 200 or 201')
     def check_status_is_200_or_201(self):
         assert self.response.status_code in (200, 201)
