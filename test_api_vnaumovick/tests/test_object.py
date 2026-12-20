@@ -19,11 +19,11 @@ TEST_DATA = [
 @pytest.mark.parametrize('data', TEST_DATA)
 def test_post_object(create_object_endpoint, delete_object_endpoint, data):
     create_object_endpoint.create_new_object(payload=data)
-    create_object_endpoint.check_status_is_200_or_201()
+    create_object_endpoint.check_status_is_200()
     create_object_endpoint.check_name_is_correct(data['name'])
     create_object_endpoint.check_data_is_correct(data['data'])
     delete_object_endpoint.delete_object(create_object_endpoint.object_id)
-    delete_object_endpoint.check_status_is_200_or_204()
+    delete_object_endpoint.check_status_is_200()
 
 
 def test_get_one_object(get_object_endpoint, object_id):
@@ -62,4 +62,4 @@ def test_patch_object(patch_object_endpoint, object_id):
 
 def test_delete_object(delete_object_endpoint, object_id):
     delete_object_endpoint.delete_object(object_id)
-    delete_object_endpoint.check_status_is_200_or_204()
+    delete_object_endpoint.check_status_is_200()

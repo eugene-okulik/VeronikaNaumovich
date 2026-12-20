@@ -7,17 +7,9 @@ class Endpoint:
     json = None
     headers = {'Content-Type': 'application/json'}
 
-    @allure.step('Check that status code is 200 or 201')
-    def check_status_is_200_or_201(self):
-        assert self.response.status_code in (200, 201)
-
     @allure.step('Check that status code is 200')
     def check_status_is_200(self):
         assert self.response.status_code == 200
-
-    @allure.step('Check that status code is 200 or 204')
-    def check_status_is_200_or_204(self):
-        assert self.response.status_code in (200, 204)
 
     @allure.step('Check that response name is the same as sent')
     def check_name_is_correct(self, name):
